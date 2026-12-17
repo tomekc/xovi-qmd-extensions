@@ -4,10 +4,10 @@ QMD extensions for the reMarkable Paper Pro Move, loaded by [XOVI](https://githu
 [qt-resource-rebuilder](https://github.com/asivery/rm-xovi-extensions/tree/master/qt-resource-rebuilder).
 
 Works well together with ingatellent’s
-[enableSecondaryPenOnMove.qmd](https://github.com/ingatellent/xovi-qmd-extensions/blob/main/3.28/enableSecondaryPenOnMove.qmd)
-and [hideDocumentClose.qmd](https://github.com/ingatellent/xovi-qmd-extensions/blob/main/3.28/hideDocumentClose.qmd). I highly recommend installing those for even greater experience.
+[enableSecondaryPenOnMove.qmd](https://github.com/ingatellent/xovi-qmd-extensions/blob/main/3.29/enableSecondaryPenOnMove.qmd)
+and [hideDocumentClose.qmd](https://github.com/ingatellent/xovi-qmd-extensions/blob/main/3.29/hideDocumentClose.qmd). I highly recommend installing those for even greater experience.
 
-Each file lives in a folder named after the xochitl version it was written for. The files may also work on nearby versions.
+Each file lives in a folder named after the xochitl version it was written for: `3.28/` and `3.29/`. Use the folder that matches your tablet. The files may also work on nearby versions.
 
 | Extension | Description |
 | --- | --- |
@@ -50,7 +50,7 @@ Redo is no longer on the toolbar. Undo stays.
 
 If `limitPenColors.qmd` is installed, the color picker shows only the colors you left available.
 
-Tested on xochitl 3.28.0.172 (Paper Pro Move). It may work on the Paper Pro too, but that is untested.
+Tested on xochitl 3.28.0.172 and 3.29.1.0 (Paper Pro Move). It may work on the Paper Pro too, but that is untested.
 
 ### compactToolbarOnMove.qmd
 
@@ -66,7 +66,7 @@ Typing, which would otherwise take the second slot, moves to the **⋮** menu.
 - It works for top, bottom and side toolbar positions.
 - To tune it, change `compactToolSize` at the top of the file. On the Move, 95 or less gives two extra slots, and 96–106 gives one (Layers only).
 
-Tested on xochitl 3.28.0.172 (Paper Pro Move), together with `colorDropdownOnMove.qmd`, `enableSecondaryPenOnMove.qmd` and `hideDocumentClose.qmd`.
+Tested on xochitl 3.28.0.172 and 3.29.1.0 (Paper Pro Move), together with `colorDropdownOnMove.qmd`, `enableSecondaryPenOnMove.qmd` and `hideDocumentClose.qmd`.
 
 ### limitPenColors.qmd
 
@@ -82,7 +82,7 @@ a smaller color picker.
 
 Works on its own. Also works together with `colorDropdownOnMove.qmd`, and it doesn’t matter which one is installed first.
 
-Tested on xochitl 3.28.0.172 (Paper Pro Move).
+Tested on xochitl 3.28.0.172 and 3.29.1.0 (Paper Pro Move).
 
 ### layerIndicator.qmd
 
@@ -96,7 +96,7 @@ Shows which layer is active, as a small number in the top corner of the **Layers
 
 Works well with `compactToolbarOnMove.qmd`, which makes room for the Layers button on the Move’s toolbar.
 
-Tested on xochitl 3.28.0.172 (Paper Pro Move).
+Tested on xochitl 3.28.0.172 and 3.29.1.0 (Paper Pro Move).
 
 ## License
 

@@ -1,0 +1,60 @@
+; compactToolbarOnMove.qmd - xochitl 3.29 (ported from 3.28; checked against 3.29.1.0 sources)
+;
+; Makes the toolbar slots a bit narrower, so one more tool fits.
+;
+; Stock: every slot is ArkTokens controlsHeight.large = 112 px. The number of tools is
+;   floor(toolbar length / 112) - 1   (-1 for the hide/show button)
+; On the Move (954 px short edge, close button hidden) that gives 7 tools.
+; With 95 px slots it gives floor(954 / 95) - 1 = 9, so Layers (70) and PageOverview (90) fit too.
+; With the close button visible it gives 7 instead of 6.
+;
+; Only the slot length along the toolbar shrinks, via Layout.maximumWidth/Height. The toolbar
+; stays 112 px thick and the icons keep their size. Only the padding around them gets smaller.
+; To tune it, change compactToolSize. On the Move, 96-106 gives one extra slot, above 106 none.
+
+AFFECT /qt/qml/xofm/libs/toolbar/qml/Toolbar.qml
+    TRAVERSE FocusScope
+        LOCATE BEFORE ALL
+        INSERT {
+            readonly property int compactToolSize: 95
+            readonly property bool compactHorizontal: root.position === ToolbarPositioner.Position.Top
+                || root.position === ToolbarPositioner.Position.Bottom
+        }
+        REPLACE showableToolsCount WITH {
+            readonly property int showableToolsCount: Math.floor(Math.max(innerWidth, innerHeight) / root.compactToolSize) - 1
+        }
+    END TRAVERSE
+
+    ; The hide/show toggle takes one slot as well
+    TRAVERSE FocusScope > Item#toolbar > GridLayout#toolLayout > ArkControls.ToolButton#hideShowButton
+        LOCATE AFTER ALL
+        INSERT {
+            Layout.maximumWidth: root.compactHorizontal ? root.compactToolSize : Number.POSITIVE_INFINITY
+            Layout.maximumHeight: root.compactHorizontal ? Number.POSITIVE_INFINITY : root.compactToolSize
+        }
+    END TRAVERSE
+END AFFECT
+
+; Tool slots. Since 3.29 ToolLoader is its own file. The overflow menu and other toolbars use it too,
+; so only toolbar buttons on a toolbar that defines compactToolSize (the one patched above) are narrowed.
+AFFECT /qt/qml/xofm/libs/toolbar/qml/ToolLoader.qml
+    TRAVERSE Loader#root
+        LOCATE AFTER ALL
+        INSERT {
+            readonly property int compactSize: root.buttonType === ToolbarTool.Type.ToolbarButton
+                ? (root.toolbar?.compactToolSize ?? 0) : 0
+            Layout.maximumWidth: root.compactSize > 0 && root.toolbar.compactHorizontal ? root.compactSize : Number.POSITIVE_INFINITY
+            Layout.maximumHeight: root.compactSize > 0 && !root.toolbar.compactHorizontal ? root.compactSize : Number.POSITIVE_INFINITY
+        }
+    END TRAVERSE
+END AFFECT
+
+; Decide what fills the extra slots. Tools are shown by priority (lower = kept first):
+; PrimaryPen 0, Settings 10, SecondaryPen 10 (15 with enableSecondaryPenOnMove), Eraser 20,
+; Selection 30, Undo 40, Redo 50, Layers 70, Typing 80, PageOverview 90, Tags 95, Share 96.
+; Pushing Typing to 99 hands its slot to PageOverview. Typing isn't removed; it moves into the overflow menu.
+; This is inserted right after "tools": { so it doesn't touch the lines other mods look for.
+AFFECT REBUILD /src/xofm/bundles/chiappa/chiappa.json
+LOCATE AFTER STREAM \"tools": {\
+INSERT STREAM \"Typing": { "priority": 99 },\
+END REBUILD
