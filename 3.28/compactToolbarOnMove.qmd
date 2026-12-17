@@ -5,12 +5,12 @@
 ; Stock: every slot is ArkTokens controlsHeight.large = 112 px. The number of tools is
 ;   floor(toolbar length / 112) - 1   (-1 for the hide/show button)
 ; On the Move (954 px short edge, close button hidden) that gives 7 tools.
-; With 104 px slots it gives floor(954 / 104) - 1 = 8, so Layers (priority 70) fits too.
+; With 95 px slots it gives floor(954 / 95) - 1 = 9, so Layers (70) and PageOverview (90) fit too.
 ; With the close button visible it gives 7 instead of 6.
 ;
 ; Only the slot length along the toolbar shrinks, via Layout.maximumWidth/Height. The toolbar
 ; stays 112 px thick and the icons keep their size. Only the padding around them gets smaller.
-; To tune it, change compactToolSize. Values above 106 give no extra slot on the Move.
+; To tune it, change compactToolSize. On the Move, 96-106 gives one extra slot, above 106 none.
 
 AFFECT /qt/qml/xofm/libs/toolbar/qml/Toolbar.qml
     TRAVERSE FocusScope

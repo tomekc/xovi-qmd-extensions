@@ -12,7 +12,7 @@ Each file lives in a folder named after the xochitl version it was written for. 
 | Extension | Description |
 | --- | --- |
 | [colorDropdownOnMove.qmd](#colordropdownonmoveqmd) | Replaces the Redo button with a one-tap color picker for the active pen, placed right after the second pen. It can also show pen thickness, which you turn on or off in Settings. |
-| [compactToolbarOnMove.qmd](#compacttoolbaronmoveqmd) | Makes toolbar buttons slightly narrower (104 instead of 112 px) so one more tool fits. On the Move this adds the Layers button to the toolbar. |
+| [compactToolbarOnMove.qmd](#compacttoolbaronmoveqmd) | Makes toolbar buttons narrower (95 instead of 112 px) so two more tools fit. On the Move this adds the Layers and Page Overview buttons to the toolbar. |
 | [limitPenColors.qmd](#limitpencolorsqmd) | Lets you choose in Settings which pen, highlighter and shader colors are available. Hidden colors disappear from the pen menus and the color picker, for fewer distractions. |
 | [layerIndicator.qmd](#layerindicatorqmd) | Shows the active layer’s number in the corner of the Layers toolbar button. It appears only on pages with more than one layer. |
 
@@ -59,11 +59,12 @@ Makes the toolbar buttons slightly narrower, so one more tool fits on the toolba
 ![Screen shot of narrower buttons](squeeze-buttons.png)
 
 Stock buttons are 112 px wide. On the Move’s short edge that leaves room for 7 tools, even with the close button hidden.
-This extension reduces each slot to 104 px, which gives 8 tools. The next tool by priority, **Layers**, then appears on the toolbar.
+This extension reduces each slot to 95 px, which gives 9 tools. **Layers** and **Page Overview** then appear on the toolbar.
+Typing, which would otherwise take the second slot, moves to the **⋮** menu.
 
 - Only the padding shrinks. Icons keep their size, and the toolbar keeps its thickness.
 - It works for top, bottom and side toolbar positions.
-- To tune it, change `compactToolSize` at the top of the file. On the Move, 106 or less gives the extra slot.
+- To tune it, change `compactToolSize` at the top of the file. On the Move, 95 or less gives two extra slots, and 96–106 gives one (Layers only).
 
 Tested on xochitl 3.28.0.172 (Paper Pro Move), together with `colorDropdownOnMove.qmd`, `enableSecondaryPenOnMove.qmd` and `hideDocumentClose.qmd`.
 
