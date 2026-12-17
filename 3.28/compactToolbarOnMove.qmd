@@ -16,7 +16,7 @@ AFFECT /qt/qml/xofm/libs/toolbar/qml/Toolbar.qml
     TRAVERSE FocusScope
         LOCATE BEFORE ALL
         INSERT {
-            readonly property int compactToolSize: 104
+            readonly property int compactToolSize: 95
             readonly property bool compactHorizontal: root.position === ToolbarPositioner.Position.Top
                 || root.position === ToolbarPositioner.Position.Bottom
         }
@@ -43,3 +43,13 @@ AFFECT /qt/qml/xofm/libs/toolbar/qml/Toolbar.qml
         }
     END TRAVERSE
 END AFFECT
+
+; Decide what fills the extra slots. Tools are shown by priority (lower = kept first):
+; PrimaryPen 0, Settings 10, SecondaryPen 10 (15 with enableSecondaryPenOnMove), Eraser 20,
+; Selection 30, Undo 40, Redo 50, Layers 70, Typing 80, PageOverview 90, Tags 95, Share 96.
+; Pushing Typing to 99 hands its slot to PageOverview. Typing isn't removed; it moves into the overflow menu.
+; This is inserted right after "tools": { so it doesn't touch the lines other mods look for.
+AFFECT REBUILD /src/xofm/bundles/chiappa/chiappa.json
+LOCATE AFTER STREAM \"tools": {\
+INSERT STREAM \"Typing": { "priority": 99 },\
+END REBUILD
